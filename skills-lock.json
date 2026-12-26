@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "android-native-dev": {
+      "commit": "02853d885acb1abc157477ce00c4d98a8ed14a71",
+      "computedHash": "c6a33aac0bc8da99c41ff7e773db795fe16b5c161697cc76984c53d887766e55",
+      "skillPath": "skills/android-native-dev/SKILL.md",
+      "source": "MiniMax-AI/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

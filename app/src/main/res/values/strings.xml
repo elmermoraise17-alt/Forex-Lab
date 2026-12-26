@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">ForexLab</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_markets">Mercados</string>
+    <string name="title_chart">Gráfico</string>
+    <string name="title_trade">Operação</string>
+    <string name="title_history">Histórico</string>
+    <string name="title_settings">Definições</string>
+</resources>

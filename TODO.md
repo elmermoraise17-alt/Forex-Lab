@@ -1,11 +1,10 @@
 # TODO - ForexLab
 
-## 🔴 Em execução (Iteração 2)
-- [ ] Integrar Position Size Calculator na UI (TradeFragment mostrar risco/volume antes de abrir)
-- [ ] Conectar equity da conta com trades abertos/fechados (atualizar balance ao fechar trade)
+## 🔴 Em execução (Iteração 3)
+- [ ] Implementar Chart candlestick (ChartFragment + CandlestickView personalizada)
+- [ ] Adicionar dados de exemplo de candles no banco de dados
 
 ## 🟡 Pendente
-- [ ] Implementar Chart candlestick (ChartFragment)
 - [ ] Implementar SMC/ICT analysis básico
 - [ ] Implementar backtesting histórico
 - [ ] Implementar performance statistics
@@ -21,3 +20,7 @@
 - UI: Dashboard, Markets, Trade, History, Settings, Chart (placeholder)
 - Testes RiskManagerTest (15/15 aprovados)
 - Compilação Java puro (javac) sem erros
+- Position Size Calculator integrado na TradeFragment (cálculo em tempo real)
+- Equity conectada com trades fechados (atualização de saldo)
+- HistoryFragment permite fechar trades abertas
+- Checkpoint Git criado (f53b58c)

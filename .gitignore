@@ -12,3 +12,6 @@ local.properties
 *.jks
 .DS_Store
 out/
+.ralph-runner/
+RALPH.md
+--path/

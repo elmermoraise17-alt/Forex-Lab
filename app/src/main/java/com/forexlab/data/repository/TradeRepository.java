@@ -10,9 +10,23 @@ import com.forexlab.data.source.TradeDao;
 public class TradeRepository {
 
     private final TradeDao tradeDao;
+    private final AccountRepository accountRepository;
 
     public TradeRepository(DatabaseHelper dbHelper) {
         this.tradeDao = new TradeDao(dbHelper);
+        this.accountRepository = null;
+    }
+
+    /**
+     * Cria o repositório com referência ao repositório de conta, permitindo
+     * atualização automática do saldo ao fechar operações.
+     *
+     * @param dbHelper          helper de banco de dados
+     * @param accountRepository repositório de conta (pode ser null)
+     */
+    public TradeRepository(DatabaseHelper dbHelper, AccountRepository accountRepository) {
+        this.tradeDao = new TradeDao(dbHelper);
+        this.accountRepository = accountRepository;
     }
 
     /**
@@ -47,6 +61,25 @@ public class TradeRepository {
     }
 
     /**
+     * Fecha uma operação aberta e atualiza o saldo da conta com o lucro/prejuízo realizado.
+     * Se o repositório de conta estiver configurado, o balance é somado com o profit.
+     *
+     * @param tradeId   ID da operação
+     * @param exitPrice preço de saída
+     * @param profit    lucro/prejuízo realizado
+     * @return true se a operação foi fechada e o saldo atualizado com sucesso
+     */
+    public boolean closeTradeWithAccountUpdate(long tradeId, double exitPrice, double profit) {
+        int rows = tradeDao.closeTrade(tradeId, exitPrice, profit);
+        if (rows > 0 && accountRepository != null) {
+            double currentBalance = accountRepository.getBalance();
+            accountRepository.updateAccount(currentBalance + profit, currentBalance + profit, 0.0);
+            return true;
+        }
+        return rows > 0;
+    }
+
+    /**
      * Cancela uma operação aberta.
      *
      * @param tradeId ID da operação
@@ -58,7 +91,16 @@ public class TradeRepository {
     }
 
     /**
-     * Consulta todas as operações abertas.
+     * Consulta todas as operações abertas com dados completos.
+     *
+     * @return lista de operações abertas com dados completos
+     */
+    public java.util.List<TradeDao.OpenTrade> getOpenTrades() {
+        return tradeDao.getOpenTrades();
+    }
+
+    /**
+     * Consulta todas as operações abertas (apenas IDs).
      *
      * @return lista de IDs das operações abertas
      */

@@ -83,7 +83,36 @@ public class TradeDao {
     }
 
     /**
-     * Consulta todas as operações abertas.
+     * Consulta todas as operações abertas com dados completos.
+     *
+     * @return lista de objetos OpenTrade com dados das operações abertas
+     */
+    public List<OpenTrade> getOpenTrades() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.query(
+                "trades",
+                new String[]{"id", "symbol", "type", "entry_price", "volume", "stop_loss", "take_profit", "opened_at"},
+                "status = 'OPEN'", null, null, null, "opened_at DESC"
+        );
+        List<OpenTrade> trades = new ArrayList<>();
+        while (cursor.moveToNext()) {
+            OpenTrade ot = new OpenTrade();
+            ot.id = cursor.getLong(0);
+            ot.symbol = cursor.getString(1);
+            ot.type = cursor.getString(2);
+            ot.entryPrice = cursor.getDouble(3);
+            ot.volume = cursor.getDouble(4);
+            ot.stopLoss = cursor.isNull(5) ? null : cursor.getDouble(5);
+            ot.takeProfit = cursor.isNull(6) ? null : cursor.getDouble(6);
+            ot.openedAt = cursor.getLong(7);
+            trades.add(ot);
+        }
+        cursor.close();
+        return trades;
+    }
+
+    /**
+     * Consulta todas as operações abertas (apenas IDs).
      *
      * @return lista de IDs das operações abertas
      */
@@ -141,6 +170,20 @@ public class TradeDao {
         }
         cursor.close();
         return count;
+    }
+
+    /**
+     * Classe auxiliar para representar uma operação aberta retornada pelo DAO.
+     */
+    public static class OpenTrade {
+        public long id;
+        public String symbol;
+        public String type;
+        public double entryPrice;
+        public double volume;
+        public Double stopLoss;
+        public Double takeProfit;
+        public long openedAt;
     }
 
     /**

@@ -1,0 +1,11 @@
+{
+  "taskDir": "/data/data/com.termux/files/home/projects/ForexLab/--path",
+  "ralphPath": "/data/data/com.termux/files/home/projects/ForexLab/--path/RALPH.md",
+  "cwd": "/data/data/com.termux/files/home/projects/ForexLab",
+  "loopToken": "a63b7c9a-d68a-42f7-9274-2735ade10465",
+  "status": "timeout",
+  "currentIteration": 1,
+  "maxIterations": 25,
+  "startedAt": "2026-12-26T12:49:54.997Z",
+  "updatedAt": "2026-12-26T12:55:08.151Z"
+}

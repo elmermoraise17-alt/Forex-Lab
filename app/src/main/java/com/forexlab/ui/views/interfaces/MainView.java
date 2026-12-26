@@ -37,6 +37,11 @@ public interface MainView extends BaseView {
     void navigateToSettings();
 
     /**
+     * Navega para a tela de Performance.
+     */
+    void navigateToPerformance();
+
+    /**
      * Define o item selecionado na navegação inferior.
      *
      * @param itemId ID do item de menu selecionado

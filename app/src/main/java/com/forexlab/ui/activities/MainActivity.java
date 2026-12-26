@@ -12,6 +12,7 @@ import com.forexlab.ui.fragments.ChartFragment;
 import com.forexlab.ui.fragments.DashboardFragment;
 import com.forexlab.ui.fragments.HistoryFragment;
 import com.forexlab.ui.fragments.MarketsFragment;
+import com.forexlab.ui.fragments.PerformanceFragment;
 import com.forexlab.ui.fragments.SettingsFragment;
 import com.forexlab.ui.fragments.TradeFragment;
 import com.forexlab.ui.views.interfaces.MainView;
@@ -56,6 +57,9 @@ public class MainActivity extends AppCompatActivity implements MainView {
                 return true;
             } else if (id == R.id.nav_settings) {
                 loadFragment(new SettingsFragment(), true);
+                return true;
+            } else if (id == R.id.nav_performance) {
+                loadFragment(new PerformanceFragment(), true);
                 return true;
             }
             return false;
@@ -113,6 +117,12 @@ public class MainActivity extends AppCompatActivity implements MainView {
     public void navigateToSettings() {
         bottomNav.setSelectedItemId(R.id.nav_settings);
         loadFragment(new SettingsFragment(), true);
+    }
+
+    @Override
+    public void navigateToPerformance() {
+        bottomNav.setSelectedItemId(R.id.nav_performance);
+        loadFragment(new PerformanceFragment(), true);
     }
 
     @Override

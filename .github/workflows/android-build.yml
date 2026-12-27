@@ -44,22 +44,22 @@ jobs:
             "platforms;android-34" \
             "build-tools;34.0.0"
 
-      - name: Debug: Check commit and XML files
+      - name: Debug: Check exact XML content from git
         run: |
-          echo "=== Commit ==="
-          git log --oneline -1
+          echo "=== Commit SHA ==="
+          git rev-parse HEAD
           echo ""
-          echo "=== git status ==="
-          git status --short
+          echo "=== fragment_markets.xml from git ==="
+          git show HEAD:app/src/main/res/layout/fragment_markets.xml | head -3
           echo ""
-          echo "=== fragment_markets.xml (FULL) ==="
-          cat app/src/main/res/layout/fragment_markets.xml
+          echo "=== fragment_history.xml from git ==="
+          git show HEAD:app/src/main/res/layout/fragment_history.xml | head -3
           echo ""
-          echo "=== fragment_history.xml (FULL) ==="
-          cat app/src/main/res/layout/fragment_history.xml
+          echo "=== fragment_trade.xml from git (tail) ==="
+          git show HEAD:app/src/main/res/layout/fragment_trade.xml | tail -3
           echo ""
-          echo "=== fragment_trade.xml (FULL) ==="
-          cat app/src/main/res/layout/fragment_trade.xml
+          echo "=== Working tree fragment_markets.xml ==="
+          head -3 app/src/main/res/layout/fragment_markets.xml
 
       - name: Build Debug APK
         run: gradle --no-daemon assembleDebug

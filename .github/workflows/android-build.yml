@@ -41,6 +41,20 @@ jobs:
             "platforms;android-34" \
             "build-tools;34.0.0"
 
+      - name: Debug: Check commit and XML files
+        run: |
+          echo "=== Commit ==="
+          git log --oneline -1
+          echo ""
+          echo "=== fragment_markets.xml (head) ==="
+          head -3 app/src/main/res/layout/fragment_markets.xml
+          echo ""
+          echo "=== fragment_history.xml (head) ==="
+          head -3 app/src/main/res/layout/fragment_history.xml
+          echo ""
+          echo "=== fragment_trade.xml (tail) ==="
+          tail -5 app/src/main/res/layout/fragment_trade.xml
+
       - name: Build Debug APK
         run: gradle --no-daemon assembleDebug
 

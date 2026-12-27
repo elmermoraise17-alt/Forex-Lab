@@ -43,24 +43,34 @@ public class DashboardFragment extends BaseFragment<DashboardPresenter> implemen
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_dashboard, container, false);
+        try {
+            View view = inflater.inflate(R.layout.fragment_dashboard, container, false);
 
-        // Inicializa repositórios aqui, onde requireContext() está disponível
-        // (o Fragment já está anexado à Activity).
-        if (accountRepository == null || tradeRepository == null) {
-            DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
-            accountRepository = new AccountRepository(dbHelper);
-            tradeRepository = new TradeRepository(dbHelper);
+            // Inicializa repositórios aqui, onde requireContext() está disponível
+            // (o Fragment já está anexado à Activity).
+            if (accountRepository == null || tradeRepository == null) {
+                DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
+                accountRepository = new AccountRepository(dbHelper);
+                tradeRepository = new TradeRepository(dbHelper);
+            }
+
+            tvBalance = view.findViewById(R.id.tv_balance_value);
+            tvEquity = view.findViewById(R.id.tv_equity_value);
+            tvDrawdown = view.findViewById(R.id.tv_drawdown_value);
+            tvDailyTrades = view.findViewById(R.id.tv_daily_trades);
+            tvDailyLosses = view.findViewById(R.id.tv_daily_losses);
+            tvDailyProfit = view.findViewById(R.id.tv_daily_profit);
+
+            return view;
+        } catch (Exception e) {
+            // Em caso de erro, retorna uma view simples em vez de crashar a app
+            android.widget.TextView tv = new android.widget.TextView(requireContext());
+            tv.setText("Erro ao carregar Dashboard: " + e.getMessage());
+            tv.setTextSize(16);
+            tv.setTextColor(android.graphics.Color.RED);
+            tv.setGravity(android.view.Gravity.CENTER);
+            return tv;
         }
-
-        tvBalance = view.findViewById(R.id.tv_balance_value);
-        tvEquity = view.findViewById(R.id.tv_equity_value);
-        tvDrawdown = view.findViewById(R.id.tv_drawdown_value);
-        tvDailyTrades = view.findViewById(R.id.tv_daily_trades);
-        tvDailyLosses = view.findViewById(R.id.tv_daily_losses);
-        tvDailyProfit = view.findViewById(R.id.tv_daily_profit);
-
-        return view;
     }
 
     @Override

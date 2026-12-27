@@ -30,19 +30,20 @@ public class PerformanceFragment extends BaseFragment<Object> {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        LinearLayout root = new LinearLayout(requireContext());
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.MATCH_PARENT));
-        root.setPadding(16, 16, 16, 16);
+        try {
+            LinearLayout root = new LinearLayout(requireContext());
+            root.setOrientation(LinearLayout.VERTICAL);
+            root.setLayoutParams(new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.MATCH_PARENT));
+            root.setPadding(16, 16, 16, 16);
 
-        TextView tvTitle = new TextView(requireContext());
-        tvTitle.setText("Performance da Estratégia");
-        tvTitle.setTextSize(24);
-        tvTitle.setTypeface(android.graphics.Typeface.defaultFromStyle(android.graphics.Typeface.BOLD));
-        tvTitle.setTextColor(requireContext().getResources().getColor(com.forexlab.R.color.text_primary));
-        tvTitle.setLayoutParams(new LinearLayout.LayoutParams(
+            TextView tvTitle = new TextView(requireContext());
+            tvTitle.setText("Performance da Estratégia");
+            tvTitle.setTextSize(24);
+            tvTitle.setTypeface(android.graphics.Typeface.defaultFromStyle(android.graphics.Typeface.BOLD));
+            tvTitle.setTextColor(requireContext().getResources().getColor(com.forexlab.R.color.text_primary));
+            tvTitle.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
         tvTitle.setPadding(0, 0, 0, 24);
@@ -60,6 +61,14 @@ public class PerformanceFragment extends BaseFragment<Object> {
         loadSampleData();
 
         return root;
+        } catch (Exception e) {
+            android.widget.TextView tv = new android.widget.TextView(requireContext());
+            tv.setText("Erro ao carregar Performance: " + e.getMessage());
+            tv.setTextSize(16);
+            tv.setTextColor(android.graphics.Color.RED);
+            tv.setGravity(android.view.Gravity.CENTER);
+            return tv;
+        }
     }
 
     @Override

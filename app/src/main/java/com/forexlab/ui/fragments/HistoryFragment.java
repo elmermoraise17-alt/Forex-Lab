@@ -47,28 +47,37 @@ public class HistoryFragment extends BaseFragment<Object> {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_history, container, false);
+        try {
+            View view = inflater.inflate(R.layout.fragment_history, container, false);
 
-        DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
-        accountRepository = new AccountRepository(dbHelper);
-        tradeRepository = new TradeRepository(dbHelper, accountRepository);
-        riskManager = new RiskManager();
+            DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
+            accountRepository = new AccountRepository(dbHelper);
+            tradeRepository = new TradeRepository(dbHelper, accountRepository);
+            riskManager = new RiskManager();
 
-        accountRepository.initialize();
+            accountRepository.initialize();
 
-        rvHistory = view.findViewById(R.id.rv_history);
-        rvHistory.setLayoutManager(new LinearLayoutManager(requireContext()));
+            rvHistory = view.findViewById(R.id.rv_history);
+            rvHistory.setLayoutManager(new LinearLayoutManager(requireContext()));
 
-        tradeAdapter = new TradeAdapter(requireContext(), tradeRepository.getClosedTrades());
-        rvHistory.setAdapter(tradeAdapter);
+            tradeAdapter = new TradeAdapter(requireContext(), tradeRepository.getClosedTrades());
+            rvHistory.setAdapter(tradeAdapter);
 
-        // Container para trades abertas (definido no XML)
-        llOpenTradesContainer = view.findViewById(R.id.ll_open_trades_container);
+            // Container para trades abertas (definido no XML)
+            llOpenTradesContainer = view.findViewById(R.id.ll_open_trades_container);
 
-        // Carregar trades abertas
-        loadOpenTrades();
+            // Carregar trades abertas
+            loadOpenTrades();
 
-        return view;
+            return view;
+        } catch (Exception e) {
+            android.widget.TextView tv = new android.widget.TextView(requireContext());
+            tv.setText("Erro ao carregar Histórico: " + e.getMessage());
+            tv.setTextSize(16);
+            tv.setTextColor(android.graphics.Color.RED);
+            tv.setGravity(android.view.Gravity.CENTER);
+            return tv;
+        }
     }
 
     @Override

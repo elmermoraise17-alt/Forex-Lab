@@ -30,19 +30,28 @@ public class MarketsFragment extends BaseFragment<Object> {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_markets, container, false);
+        try {
+            View view = inflater.inflate(R.layout.fragment_markets, container, false);
 
-        DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
-        MarketRepository marketRepository = new MarketRepository(dbHelper);
-        marketRepository.initializeDefaultSymbols();
+            DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
+            MarketRepository marketRepository = new MarketRepository(dbHelper);
+            marketRepository.initializeDefaultSymbols();
 
-        rvMarkets = view.findViewById(R.id.rv_markets);
-        rvMarkets.setLayoutManager(new LinearLayoutManager(requireContext()));
+            rvMarkets = view.findViewById(R.id.rv_markets);
+            rvMarkets.setLayoutManager(new LinearLayoutManager(requireContext()));
 
-        symbolAdapter = new SymbolAdapter(requireContext(), marketRepository.getActiveSymbols());
-        rvMarkets.setAdapter(symbolAdapter);
+            symbolAdapter = new SymbolAdapter(requireContext(), marketRepository.getActiveSymbols());
+            rvMarkets.setAdapter(symbolAdapter);
 
-        return view;
+            return view;
+        } catch (Exception e) {
+            android.widget.TextView tv = new android.widget.TextView(requireContext());
+            tv.setText("Erro ao carregar Mercados: " + e.getMessage());
+            tv.setTextSize(16);
+            tv.setTextColor(android.graphics.Color.RED);
+            tv.setGravity(android.view.Gravity.CENTER);
+            return tv;
+        }
     }
 
     @Override

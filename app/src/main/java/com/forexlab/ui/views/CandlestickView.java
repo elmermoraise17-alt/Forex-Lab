@@ -23,10 +23,10 @@ import java.util.List;
  */
 public class CandlestickView extends View {
 
-    private final Paint candlePaint;
-    private final Paint wickPaint;
-    private final Paint textPaint;
-    private final Paint gridPaint;
+    private Paint candlePaint;
+    private Paint wickPaint;
+    private Paint textPaint;
+    private Paint gridPaint;
 
     private int bullishColor = Color.parseColor("#22C55E"); // verde
     private int bearishColor = Color.parseColor("#EF4444"); // vermelho

@@ -23,7 +23,9 @@ public abstract class BaseFragment<P> extends Fragment implements BaseView {
         super.onCreate(savedInstanceState);
         this.presenter = createPresenter();
         if (this.presenter instanceof BasePresenter) {
-            ((BasePresenter<?>) this.presenter).attachView(this);
+            @SuppressWarnings("unchecked")
+            BasePresenter<P> typedPresenter = (BasePresenter<P>) this.presenter;
+            typedPresenter.attachView(this);
         }
     }
 

@@ -57,8 +57,8 @@ public class DashboardFragment extends BaseFragment<DashboardPresenter> implemen
     }
 
     @Override
-    public void onViewCreated() {
-        super.onViewCreated();
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
         if (presenter != null) {
             presenter.loadData();
         }

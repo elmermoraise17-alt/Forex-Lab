@@ -56,7 +56,7 @@ public class SettingsFragment extends BaseFragment<Object> {
     }
 
     @Override
-    public void onViewCreated() {
+    public void onViewCreated(View view, Bundle savedInstanceState) {
         // Nada específico a inicializar
     }
 }

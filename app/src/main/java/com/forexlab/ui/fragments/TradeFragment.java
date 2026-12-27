@@ -21,6 +21,7 @@ import com.forexlab.data.repository.AccountRepository;
 import com.forexlab.data.repository.MarketRepository;
 import com.forexlab.data.repository.TradeRepository;
 import com.forexlab.data.source.MarketDao;
+import com.forexlab.ui.fragments.base.BaseFragment;
 import com.forexlab.util.RiskManager;
 
 /**

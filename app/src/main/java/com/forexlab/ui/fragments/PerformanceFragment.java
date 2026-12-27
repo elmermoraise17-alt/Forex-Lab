@@ -9,7 +9,9 @@ import android.widget.TextView;
 
 import com.forexlab.R;
 import com.forexlab.backtest.BacktestResult;
+import com.forexlab.backtest.BacktestTrade;
 import com.forexlab.backtest.PerformanceStatistics;
+import com.forexlab.ui.fragments.base.BaseFragment;
 
 /**
  * Fragmento de Performance.

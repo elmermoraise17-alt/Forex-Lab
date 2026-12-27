@@ -20,6 +20,7 @@ import com.forexlab.data.repository.AccountRepository;
 import com.forexlab.data.repository.TradeRepository;
 import com.forexlab.domain.entities.Trade;
 import com.forexlab.ui.adapters.TradeAdapter;
+import com.forexlab.ui.fragments.base.BaseFragment;
 import com.forexlab.util.RiskManager;
 
 import java.util.List;

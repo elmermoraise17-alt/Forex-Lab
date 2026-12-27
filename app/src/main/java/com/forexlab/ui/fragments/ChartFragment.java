@@ -11,6 +11,7 @@ import com.forexlab.R;
 import com.forexlab.data.source.DatabaseHelper;
 import com.forexlab.data.source.MarketDao;
 import com.forexlab.domain.entities.Candlestick;
+import com.forexlab.ui.fragments.base.BaseFragment;
 import com.forexlab.ui.views.CandlestickView;
 
 import java.util.ArrayList;

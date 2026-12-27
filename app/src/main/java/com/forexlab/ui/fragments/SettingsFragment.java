@@ -8,6 +8,7 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 
 import com.forexlab.R;
+import com.forexlab.ui.fragments.base.BaseFragment;
 
 /**
  * Fragmento de Definições.

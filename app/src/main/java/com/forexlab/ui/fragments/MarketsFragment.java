@@ -12,6 +12,7 @@ import com.forexlab.R;
 import com.forexlab.data.source.DatabaseHelper;
 import com.forexlab.data.repository.MarketRepository;
 import com.forexlab.ui.adapters.SymbolAdapter;
+import com.forexlab.ui.fragments.base.BaseFragment;
 
 /**
  * Fragmento de Mercados.

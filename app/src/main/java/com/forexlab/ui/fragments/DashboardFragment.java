@@ -11,6 +11,7 @@ import com.forexlab.data.source.DatabaseHelper;
 import com.forexlab.data.repository.AccountRepository;
 import com.forexlab.data.repository.TradeRepository;
 import com.forexlab.presenter.base.DashboardPresenter;
+import com.forexlab.ui.fragments.base.BaseFragment;
 import com.forexlab.ui.views.interfaces.DashboardView;
 
 /**

@@ -42,17 +42,29 @@ public class CandlestickView extends View {
 
     public CandlestickView(Context context) {
         super(context);
-        init();
+        try {
+            init();
+        } catch (Exception e) {
+            // Ignora erros de inicialização para não crashar a app
+        }
     }
 
     public CandlestickView(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
+        try {
+            init();
+        } catch (Exception e) {
+            // Ignora erros de inicialização para não crashar a app
+        }
     }
 
     public CandlestickView(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        init();
+        try {
+            init();
+        } catch (Exception e) {
+            // Ignora erros de inicialização para não crashar a app
+        }
     }
 
     private void init() {

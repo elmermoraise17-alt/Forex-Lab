@@ -20,7 +20,6 @@
         android:layout_height="wrap_content"
         android:background="@color/surface"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:menu="@menu/bottom_nav_menu"
-        style="@style/Widget.MaterialComponents.BottomNavigationView.Colored" />
+        app:menu="@menu/bottom_nav_menu" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

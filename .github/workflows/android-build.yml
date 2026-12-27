@@ -1,10 +1,10 @@
-name: Build Android APK
+name: Build Android APK (dev)
 
 on:
   push:
     branches: [ dev/forex-lab-completion, main ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, dev/forex-lab-completion ]
   workflow_dispatch:
 
 jobs:
@@ -15,7 +15,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref || github.ref }}
           fetch-depth: 0
 
       - name: Set up JDK 17

@@ -61,15 +61,11 @@ public class HistoryFragment extends BaseFragment<Object> {
         tradeAdapter = new TradeAdapter(requireContext(), tradeRepository.getClosedTrades());
         rvHistory.setAdapter(tradeAdapter);
 
-        // Container para trades abertas (será adicionado ao final do layout do fragment)
-        llOpenTradesContainer = new LinearLayout(requireContext());
-        llOpenTradesContainer.setOrientation(LinearLayout.VERTICAL);
-        llOpenTradesContainer.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT));
+        // Container para trades abertas (definido no XML)
+        llOpenTradesContainer = view.findViewById(R.id.ll_open_trades_container);
 
         // Carregar trades abertas
-        loadOpenTrades(view);
+        loadOpenTrades();
 
         return view;
     }
@@ -82,15 +78,9 @@ public class HistoryFragment extends BaseFragment<Object> {
     /**
      * Carrega e exibe as operações abertas com opção de fechar cada uma.
      */
-    private void loadOpenTrades(View rootView) {
+    private void loadOpenTrades() {
         List<TradeDao.OpenTrade> openTrades = tradeRepository.getOpenTrades();
-        if (openTrades.isEmpty()) {
-            return;
-        }
-
-        // Encontrar o ViewGroup pai do rootView para inserir a seção abaixo do RecyclerView
-        ViewGroup parent = (ViewGroup) rootView.getParent();
-        if (parent == null) {
+        if (openTrades.isEmpty() || llOpenTradesContainer == null) {
             return;
         }
 
@@ -104,11 +94,7 @@ public class HistoryFragment extends BaseFragment<Object> {
                 LinearLayout.LayoutParams.WRAP_CONTENT));
         tvOpenTitle.setPadding(0, 24, 0, 8);
 
-        int index = parent.indexOfChild(rootView);
-        if (index >= 0) {
-            parent.addView(tvOpenTitle, index + 1);
-            parent.addView(llOpenTradesContainer, index + 2);
-        }
+        llOpenTradesContainer.addView(tvOpenTitle);
 
         for (TradeDao.OpenTrade ot : openTrades) {
             addOpenTradeRow(ot);

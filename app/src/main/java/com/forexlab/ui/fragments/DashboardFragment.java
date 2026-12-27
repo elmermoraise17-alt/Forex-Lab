@@ -33,19 +33,25 @@ public class DashboardFragment extends BaseFragment<DashboardPresenter> implemen
 
     @Override
     protected DashboardPresenter createPresenter() {
-        // Inicializa repositórios aqui (requireContext() está disponível após onAttach,
-        // que ocorre antes de onCreate, onde BaseFragment chama createPresenter()).
-        if (accountRepository == null || tradeRepository == null) {
-            DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
-            accountRepository = new AccountRepository(dbHelper);
-            tradeRepository = new TradeRepository(dbHelper);
+        // Repositórios são inicializados em onCreateView(), onde requireContext()
+        // está disponível. Retorna null aqui se ainda não foram inicializados.
+        if (accountRepository != null && tradeRepository != null) {
+            return new DashboardPresenter(accountRepository, tradeRepository);
         }
-        return new DashboardPresenter(accountRepository, tradeRepository);
+        return null;
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_dashboard, container, false);
+
+        // Inicializa repositórios aqui, onde requireContext() está disponível
+        // (o Fragment já está anexado à Activity).
+        if (accountRepository == null || tradeRepository == null) {
+            DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
+            accountRepository = new AccountRepository(dbHelper);
+            tradeRepository = new TradeRepository(dbHelper);
+        }
 
         tvBalance = view.findViewById(R.id.tv_balance_value);
         tvEquity = view.findViewById(R.id.tv_equity_value);

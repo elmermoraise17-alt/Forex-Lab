@@ -23,7 +23,9 @@ public abstract class BaseFragment<P> extends Fragment implements BaseView {
         super.onCreate(savedInstanceState);
         this.presenter = createPresenter();
         if (this.presenter instanceof BasePresenter) {
-            ((BasePresenter<?>) this.presenter).attachView(this);
+            @SuppressWarnings("unchecked")
+            BasePresenter<BaseView> typedPresenter = (BasePresenter<BaseView>) this.presenter;
+            typedPresenter.attachView(this);
         }
     }
 
@@ -33,6 +35,34 @@ public abstract class BaseFragment<P> extends Fragment implements BaseView {
         if (this.presenter instanceof BasePresenter) {
             ((BasePresenter<?>) this.presenter).detachView();
         }
+    }
+
+    // --- Implementação do contrato BaseView ---
+
+    @Override
+    public void onViewCreated() {
+        // Implementação padrão da interface BaseView.
+        // Fragmentos podem sobrescrever se necessário.
+    }
+
+    @Override
+    public void onViewDestroyed() {
+        // Implementação padrão da interface BaseView.
+    }
+
+    @Override
+    public void showLoading(boolean loading) {
+        // Implementação padrão da interface BaseView.
+    }
+
+    @Override
+    public void showError(String message) {
+        // Implementação padrão da interface BaseView.
+    }
+
+    @Override
+    public void showSuccess(String message) {
+        // Implementação padrão da interface BaseView.
     }
 
     /**

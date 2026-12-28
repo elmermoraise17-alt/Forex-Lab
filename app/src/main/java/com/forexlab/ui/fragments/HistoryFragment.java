@@ -20,6 +20,7 @@ import com.forexlab.data.repository.AccountRepository;
 import com.forexlab.data.repository.TradeRepository;
 import com.forexlab.domain.entities.Trade;
 import com.forexlab.ui.adapters.TradeAdapter;
+import com.forexlab.ui.fragments.base.BaseFragment;
 import com.forexlab.util.RiskManager;
 
 import java.util.List;
@@ -46,51 +47,50 @@ public class HistoryFragment extends BaseFragment<Object> {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_history, container, false);
+        try {
+            View view = inflater.inflate(R.layout.fragment_history, container, false);
 
-        DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
-        accountRepository = new AccountRepository(dbHelper);
-        tradeRepository = new TradeRepository(dbHelper, accountRepository);
-        riskManager = new RiskManager();
+            DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
+            accountRepository = new AccountRepository(dbHelper);
+            tradeRepository = new TradeRepository(dbHelper, accountRepository);
+            riskManager = new RiskManager();
 
-        accountRepository.initialize();
+            accountRepository.initialize();
 
-        rvHistory = view.findViewById(R.id.rv_history);
-        rvHistory.setLayoutManager(new LinearLayoutManager(requireContext()));
+            rvHistory = view.findViewById(R.id.rv_history);
+            rvHistory.setLayoutManager(new LinearLayoutManager(requireContext()));
 
-        tradeAdapter = new TradeAdapter(requireContext(), tradeRepository.getClosedTrades());
-        rvHistory.setAdapter(tradeAdapter);
+            tradeAdapter = new TradeAdapter(requireContext(), tradeRepository.getClosedTrades());
+            rvHistory.setAdapter(tradeAdapter);
 
-        // Container para trades abertas (será adicionado ao final do layout do fragment)
-        llOpenTradesContainer = new LinearLayout(requireContext());
-        llOpenTradesContainer.setOrientation(LinearLayout.VERTICAL);
-        llOpenTradesContainer.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT));
+            // Container para trades abertas (definido no XML)
+            llOpenTradesContainer = view.findViewById(R.id.ll_open_trades_container);
 
-        // Carregar trades abertas
-        loadOpenTrades(view);
+            // Carregar trades abertas
+            loadOpenTrades();
 
-        return view;
+            return view;
+        } catch (Exception e) {
+            android.widget.TextView tv = new android.widget.TextView(requireContext());
+            tv.setText("Erro ao carregar Histórico: " + e.getMessage());
+            tv.setTextSize(16);
+            tv.setTextColor(android.graphics.Color.RED);
+            tv.setGravity(android.view.Gravity.CENTER);
+            return tv;
+        }
     }
 
     @Override
-    public void onViewCreated() {
+    public void onViewCreated(View view, Bundle savedInstanceState) {
         // Nada específico a inicializar
     }
 
     /**
      * Carrega e exibe as operações abertas com opção de fechar cada uma.
      */
-    private void loadOpenTrades(View rootView) {
+    private void loadOpenTrades() {
         List<TradeDao.OpenTrade> openTrades = tradeRepository.getOpenTrades();
-        if (openTrades.isEmpty()) {
-            return;
-        }
-
-        // Encontrar o ViewGroup pai do rootView para inserir a seção abaixo do RecyclerView
-        ViewGroup parent = (ViewGroup) rootView.getParent();
-        if (parent == null) {
+        if (openTrades.isEmpty() || llOpenTradesContainer == null) {
             return;
         }
 
@@ -104,11 +104,7 @@ public class HistoryFragment extends BaseFragment<Object> {
                 LinearLayout.LayoutParams.WRAP_CONTENT));
         tvOpenTitle.setPadding(0, 24, 0, 8);
 
-        int index = parent.indexOfChild(rootView);
-        if (index >= 0) {
-            parent.addView(tvOpenTitle, index + 1);
-            parent.addView(llOpenTradesContainer, index + 2);
-        }
+        llOpenTradesContainer.addView(tvOpenTitle);
 
         for (TradeDao.OpenTrade ot : openTrades) {
             addOpenTradeRow(ot);

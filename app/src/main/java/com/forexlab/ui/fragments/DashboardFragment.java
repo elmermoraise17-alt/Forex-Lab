@@ -11,6 +11,7 @@ import com.forexlab.data.source.DatabaseHelper;
 import com.forexlab.data.repository.AccountRepository;
 import com.forexlab.data.repository.TradeRepository;
 import com.forexlab.presenter.base.DashboardPresenter;
+import com.forexlab.ui.fragments.base.BaseFragment;
 import com.forexlab.ui.views.interfaces.DashboardView;
 
 /**
@@ -31,34 +32,51 @@ public class DashboardFragment extends BaseFragment<DashboardPresenter> implemen
     private TradeRepository tradeRepository;
 
     @Override
-    protected DashboardPresenter createPresenter() {
-        // Inicializa repositórios aqui (requireContext() está disponível após onAttach,
-        // que ocorre antes de onCreate, onde BaseFragment chama createPresenter()).
+    public void onCreate(Bundle savedInstanceState) {
+        // Inicializa os repositórios ANTES de super.onCreate(), pois o
+        // BaseFragment.onCreate() chama createPresenter() que precisa deles.
+        // requireContext() já está disponível neste ponto do ciclo de vida.
         if (accountRepository == null || tradeRepository == null) {
             DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
             accountRepository = new AccountRepository(dbHelper);
             tradeRepository = new TradeRepository(dbHelper);
         }
+        super.onCreate(savedInstanceState);
+    }
+
+    @Override
+    protected DashboardPresenter createPresenter() {
+        // Repositórios garantidos como não-null pelo onCreate() acima.
         return new DashboardPresenter(accountRepository, tradeRepository);
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_dashboard, container, false);
+        try {
+            View view = inflater.inflate(R.layout.fragment_dashboard, container, false);
 
-        tvBalance = view.findViewById(R.id.tv_balance_value);
-        tvEquity = view.findViewById(R.id.tv_equity_value);
-        tvDrawdown = view.findViewById(R.id.tv_drawdown_value);
-        tvDailyTrades = view.findViewById(R.id.tv_daily_trades);
-        tvDailyLosses = view.findViewById(R.id.tv_daily_losses);
-        tvDailyProfit = view.findViewById(R.id.tv_daily_profit);
+            tvBalance = view.findViewById(R.id.tv_balance_value);
+            tvEquity = view.findViewById(R.id.tv_equity_value);
+            tvDrawdown = view.findViewById(R.id.tv_drawdown_value);
+            tvDailyTrades = view.findViewById(R.id.tv_daily_trades);
+            tvDailyLosses = view.findViewById(R.id.tv_daily_losses);
+            tvDailyProfit = view.findViewById(R.id.tv_daily_profit);
 
-        return view;
+            return view;
+        } catch (Exception e) {
+            // Em caso de erro, retorna uma view simples em vez de crashar a app
+            android.widget.TextView tv = new android.widget.TextView(requireContext());
+            tv.setText("Erro ao carregar Dashboard: " + e.getMessage());
+            tv.setTextSize(16);
+            tv.setTextColor(android.graphics.Color.RED);
+            tv.setGravity(android.view.Gravity.CENTER);
+            return tv;
+        }
     }
 
     @Override
-    public void onViewCreated() {
-        super.onViewCreated();
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
         if (presenter != null) {
             presenter.loadData();
         }

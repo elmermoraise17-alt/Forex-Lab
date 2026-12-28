@@ -21,6 +21,7 @@ import com.forexlab.data.repository.AccountRepository;
 import com.forexlab.data.repository.MarketRepository;
 import com.forexlab.data.repository.TradeRepository;
 import com.forexlab.data.source.MarketDao;
+import com.forexlab.ui.fragments.base.BaseFragment;
 import com.forexlab.util.RiskManager;
 
 /**
@@ -55,30 +56,31 @@ public class TradeFragment extends BaseFragment<Object> {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_trade, container, false);
+        try {
+            View view = inflater.inflate(R.layout.fragment_trade, container, false);
 
-        DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
-        tradeRepository = new TradeRepository(dbHelper);
-        marketRepository = new MarketRepository(dbHelper);
-        accountRepository = new AccountRepository(dbHelper);
-        riskManager = new RiskManager();
+            DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
+            tradeRepository = new TradeRepository(dbHelper);
+            marketRepository = new MarketRepository(dbHelper);
+            accountRepository = new AccountRepository(dbHelper);
+            riskManager = new RiskManager();
 
-        marketRepository.initializeDefaultSymbols();
-        accountRepository.initialize();
+            marketRepository.initializeDefaultSymbols();
+            accountRepository.initialize();
 
-        spSymbol = view.findViewById(R.id.sp_trade_symbol);
-        rgTradeType = view.findViewById(R.id.rg_trade_type);
-        etEntryPrice = view.findViewById(R.id.et_trade_entry_price);
-        etVolume = view.findViewById(R.id.et_trade_volume);
-        etStopLoss = view.findViewById(R.id.et_trade_stop_loss);
-        etTakeProfit = view.findViewById(R.id.et_trade_take_profit);
-        btnOpenTrade = view.findViewById(R.id.btn_open_trade);
+            spSymbol = view.findViewById(R.id.sp_trade_symbol);
+            rgTradeType = view.findViewById(R.id.rg_trade_type);
+            etEntryPrice = view.findViewById(R.id.et_trade_entry_price);
+            etVolume = view.findViewById(R.id.et_trade_volume);
+            etStopLoss = view.findViewById(R.id.et_trade_stop_loss);
+            etTakeProfit = view.findViewById(R.id.et_trade_take_profit);
+            btnOpenTrade = view.findViewById(R.id.btn_open_trade);
 
-        tvCalcRiskAmount = view.findViewById(R.id.tv_calc_risk_amount);
-        tvCalcVolume = view.findViewById(R.id.tv_calc_volume);
-        tvCalcStopDistance = view.findViewById(R.id.tv_calc_stop_distance);
+            tvCalcRiskAmount = view.findViewById(R.id.tv_calc_risk_amount);
+            tvCalcVolume = view.findViewById(R.id.tv_calc_volume);
+            tvCalcStopDistance = view.findViewById(R.id.tv_calc_stop_distance);
 
-        // Preencher spinner de símbolos
+            // Preencher spinner de símbolos
         java.util.List<MarketDao.MarketSymbol> symbols = marketRepository.getActiveSymbols();
         String[] symbolNames = new String[symbols.size()];
         for (int i = 0; i < symbols.size(); i++) {
@@ -106,10 +108,18 @@ public class TradeFragment extends BaseFragment<Object> {
         etStopLoss.addTextChangedListener(calcWatcher);
 
         return view;
+        } catch (Exception e) {
+            android.widget.TextView tv = new android.widget.TextView(requireContext());
+            tv.setText("Erro ao carregar Operação: " + e.getMessage());
+            tv.setTextSize(16);
+            tv.setTextColor(android.graphics.Color.RED);
+            tv.setGravity(android.view.Gravity.CENTER);
+            return tv;
+        }
     }
 
     @Override
-    public void onViewCreated() {
+    public void onViewCreated(View view, Bundle savedInstanceState) {
         // Nada específico a inicializar
     }
 

@@ -1,17 +1,62 @@
-*.class
+# ============================================================
+# .gitignore — Forex Lab
+# Ficheiros e pastas que NUNCA devem ser publicados no GitHub
+# ============================================================
+
+# --- Ficheiros de ambiente e credenciais (NUNCA commitar) ---
+.env
+.env.*
+!.env.example
+*.env
+credentials*
+*.credential
+.secrets
+*.key
+*.pem
+
+# --- Chaves de assinatura e keystores (Android) ---
+*.jks
+*.keystore
+*.keys
+store.jks
+keystore.properties
+ signing-config.json
+
+# --- Ficheiros de build e saída Android ---
 *.apk
+*.aab
+*.class
 *.dex
 build/
+build/
+out/
 .captures/
 .externalNativeBuild
 .cxx/
+.gradle/
+
+# --- Configuração local do Android Studio / Gradle ---
 local.properties
 *.iml
 .idea/
-*.keystore
-*.jks
+*.ipr
+*.iws
+
+# --- macOS / Windows / Linux ---
 .DS_Store
-out/
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# --- Ferramentas internas do Pi / Ralph (não publicar) ---
 .ralph-runner/
-RALPH.md
 --path/
+RALPH.md
+.agents/
+
+# --- Scripts de push legacy (contêm padrões inseguros de token) ---
+push-*.sh
+
+# --- Testes compilados ---
+out/

@@ -3,6 +3,15 @@
 Aplicação Android nativa de pesquisa financeira e simulação de trading (Forex, Ações, Cripto).
 **Apenas simulação — nenhuma ordem real é enviada.**
 
+## Segurança ⚠️
+
+Este repositório segue boas práticas de segurança:
+
+- **Nunca commite chaves API, tokens ou passwords** no repositório.
+- O ficheiro `.env` está no `.gitignore` e **não será enviado para o GitHub**.
+- Copie `.env.example` para `.env` e preencha com os seus valores locais.
+- Revogue e substitua imediatamente qualquer credencial que tenha sido exposta acidentalmente.
+
 ## Funcionalidades
 
 1. **Dashboard** — Saldo, equity, drawdown e estatísticas rápidas do dia
@@ -36,6 +45,17 @@ Aplicação Android nativa de pesquisa financeira e simulação de trading (Fore
 - Android SDK (API 30+)
 - Java JDK 8+
 - Gradle 8.4.0
+- (Opcional) Chave da Alpha Vantage para dados de mercado reais
+
+### Configuração de API Keys (Alpha Vantage)
+
+1. Obtenha uma chave gratuita em: https://www.alphavantage.co/support/#api-key
+2. Copie o ficheiro de exemplo:
+   ```bash
+   cp .env.example .env
+   ```
+3. Edite o ficheiro `.env` e preencha `ALPHA_VANTAGE_API_KEY` com a sua chave.
+4. O ficheiro `.env` está protegido pelo `.gitignore` e nunca será enviado para o GitHub.
 
 ### Build
 
@@ -51,6 +71,16 @@ O APK será gerado em `app/build/outputs/apk/debug/`.
 ```bash
 ./gradlew installDebug
 ```
+
+### Atualização para o GitHub (comando seguro)
+
+Use o comando `forex-update` para preparar, commitar e enviar alterações de forma segura:
+
+```bash
+forex-update
+```
+
+Este comando verifica ficheiros sensíveis antes de publicar e nunca envia credenciais.
 
 ### Testes Unitários (Java Puro)
 

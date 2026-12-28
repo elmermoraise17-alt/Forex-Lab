@@ -39,12 +39,12 @@ public class TradeDao {
         values.put("type", type);
         values.put("entry_price", entryPrice);
         values.put("volume", volume);
-        values.put("stop_loss", stopLoss);
-        values.put("take_profit", takeProfit);
+        if (stopLoss != null) values.put("stop_loss", stopLoss); else values.putNull("stop_loss");
+        if (takeProfit != null) values.put("take_profit", takeProfit); else values.putNull("take_profit");
         values.put("profit", 0.0);
         values.put("status", "OPEN");
         values.put("opened_at", System.currentTimeMillis());
-        values.put("closed_at", null);
+        values.putNull("closed_at");
         values.put("risk_amount", riskAmount);
         values.put("risk_percent", riskPercent);
         return db.insert("trades", null, values);

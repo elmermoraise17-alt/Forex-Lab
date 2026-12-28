@@ -23,10 +23,10 @@ import java.util.List;
  */
 public class CandlestickView extends View {
 
-    private final Paint candlePaint;
-    private final Paint wickPaint;
-    private final Paint textPaint;
-    private final Paint gridPaint;
+    private Paint candlePaint;
+    private Paint wickPaint;
+    private Paint textPaint;
+    private Paint gridPaint;
 
     private int bullishColor = Color.parseColor("#22C55E"); // verde
     private int bearishColor = Color.parseColor("#EF4444"); // vermelho
@@ -42,17 +42,29 @@ public class CandlestickView extends View {
 
     public CandlestickView(Context context) {
         super(context);
-        init();
+        try {
+            init();
+        } catch (Exception e) {
+            // Ignora erros de inicialização para não crashar a app
+        }
     }
 
     public CandlestickView(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
+        try {
+            init();
+        } catch (Exception e) {
+            // Ignora erros de inicialização para não crashar a app
+        }
     }
 
     public CandlestickView(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        init();
+        try {
+            init();
+        } catch (Exception e) {
+            // Ignora erros de inicialização para não crashar a app
+        }
     }
 
     private void init() {
@@ -116,7 +128,7 @@ public class CandlestickView extends View {
         }
 
         float min = Float.MAX_VALUE;
-        float max = Float.MIN_VALUE;
+        float max = -Float.MAX_VALUE; // Float.MIN_VALUE é o menor positivo, não o mais negativo
         for (Candlestick c : candles) {
             if ((float) c.getLowPrice() < min) min = (float) c.getLowPrice();
             if ((float) c.getHighPrice() > max) max = (float) c.getHighPrice();

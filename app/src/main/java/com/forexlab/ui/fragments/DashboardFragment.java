@@ -32,27 +32,28 @@ public class DashboardFragment extends BaseFragment<DashboardPresenter> implemen
     private TradeRepository tradeRepository;
 
     @Override
-    protected DashboardPresenter createPresenter() {
-        // Repositórios são inicializados em onCreateView(), onde requireContext()
-        // está disponível. Retorna null aqui se ainda não foram inicializados.
-        if (accountRepository != null && tradeRepository != null) {
-            return new DashboardPresenter(accountRepository, tradeRepository);
+    public void onCreate(Bundle savedInstanceState) {
+        // Inicializa os repositórios ANTES de super.onCreate(), pois o
+        // BaseFragment.onCreate() chama createPresenter() que precisa deles.
+        // requireContext() já está disponível neste ponto do ciclo de vida.
+        if (accountRepository == null || tradeRepository == null) {
+            DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
+            accountRepository = new AccountRepository(dbHelper);
+            tradeRepository = new TradeRepository(dbHelper);
         }
-        return null;
+        super.onCreate(savedInstanceState);
+    }
+
+    @Override
+    protected DashboardPresenter createPresenter() {
+        // Repositórios garantidos como não-null pelo onCreate() acima.
+        return new DashboardPresenter(accountRepository, tradeRepository);
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         try {
             View view = inflater.inflate(R.layout.fragment_dashboard, container, false);
-
-            // Inicializa repositórios aqui, onde requireContext() está disponível
-            // (o Fragment já está anexado à Activity).
-            if (accountRepository == null || tradeRepository == null) {
-                DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
-                accountRepository = new AccountRepository(dbHelper);
-                tradeRepository = new TradeRepository(dbHelper);
-            }
 
             tvBalance = view.findViewById(R.id.tv_balance_value);
             tvEquity = view.findViewById(R.id.tv_equity_value);

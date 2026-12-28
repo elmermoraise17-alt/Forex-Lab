@@ -128,7 +128,7 @@ public class CandlestickView extends View {
         }
 
         float min = Float.MAX_VALUE;
-        float max = Float.MIN_VALUE;
+        float max = -Float.MAX_VALUE; // Float.MIN_VALUE é o menor positivo, não o mais negativo
         for (Candlestick c : candles) {
             if ((float) c.getLowPrice() < min) min = (float) c.getLowPrice();
             if ((float) c.getHighPrice() > max) max = (float) c.getHighPrice();
